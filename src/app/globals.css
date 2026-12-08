@@ -4,13 +4,13 @@
 
 :root {
     --blue: #16437d;
-    --blue-deep: #06234b;
+    --blue-deep: #192089;
     --amber: #fca700;
-    --olive: #708d16;
+    --olive: #6bc234;
     --page: #f5f5f5;
-    --ink: #171717;
-    --muted: #676767;
-    --line: #dedede;
+    --ink: #000000;
+    --muted: #707070;
+    --line: #d8d8d8;
 }
 
 * {
@@ -50,25 +50,33 @@ p {
 }
 
 .top-strip {
-    height: 8px;
-    background: linear-gradient(90deg, var(--blue) 0 31%, var(--amber) 31% 100%);
+    background: linear-gradient(90deg, var(--amber) 0 50%, var(--blue) 50% 100%);
+    height: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 42;
 }
 
 .site-header {
     align-items: center;
+    background: var(--page);
     display: flex;
-    height: 128px;
+    height: 108px;
     justify-content: space-between;
     margin: auto;
-    max-width: 1240px;
-    padding: 0 34px;
-    position: relative;
+    max-width: none;
+    padding: 0 max(34px, calc((100vw - 1240px) / 2 + 34px));
+    position: sticky;
+    top: 5px;
+    width: 100%;
+    z-index: 41;
 }
 
 .brand {
     align-items: center;
     display: flex;
-    font-family: var(--font-instrument), sans-serif;
+    flex-shrink: 0;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 15px;
     font-weight: 700;
     gap: 12px;
@@ -87,7 +95,7 @@ p {
 .brand-symbol {
     align-items: center;
     background: var(--blue);
-    border-radius: 50%;
+    border-radius: 4px;
     color: white;
     display: flex;
     font-family: var(--font-oswald), sans-serif;
@@ -99,14 +107,19 @@ p {
 }
 
 .nav-links {
+    align-items: center;
     display: flex;
-    font-family: var(--font-instrument), sans-serif;
-    font-size: 16px;
-    gap: 66px;
+    font-family: var(--font-dm-sans), sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    gap: clamp(20px, 3vw, 42px);
+    margin-left: auto;
+    margin-right: 36px;
     text-transform: uppercase;
 }
 
 .nav-links a {
+    letter-spacing: .08em;
     transition: color .25s ease;
 }
 
@@ -119,15 +132,16 @@ p {
     border: 0;
     cursor: pointer;
     display: grid;
+    flex-shrink: 0;
     gap: 6px;
-    padding: 8px 0 8px 18px;
+    padding: 8px 0 8px 14px;
 }
 
 .menu-button span {
     background: var(--ink);
     display: block;
-    height: 1px;
-    width: 48px;
+    height: 2px;
+    width: 34px;
 }
 
 .menu-button span {
@@ -149,6 +163,7 @@ p {
 .menu-panel {
     background: var(--page);
     border-left: 4px solid var(--amber);
+    box-shadow: -16px 0 36px rgb(0 0 0 / 12%);
     display: block;
     min-width: 0;
     padding: 64px 20px 16px;
@@ -170,7 +185,7 @@ p {
 }
 
 .menu-backdrop {
-    background: rgb(4 27 58 / 45%);
+    background: rgb(0 0 0 / 55%);
     border: 0;
     cursor: pointer;
     inset: 0;
@@ -192,10 +207,12 @@ p {
 .menu-panel a,
 .menu-panel .submenu-trigger {
     align-items: center;
-    color: var(--blue);
+    color: var(--ink);
     display: flex;
-    font-family: var(--font-instrument), sans-serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .04em;
     line-height: 1.2;
     min-height: 30px;
     padding: 3px 12px;
@@ -206,7 +223,7 @@ p {
 .menu-panel a:hover,
 .menu-panel .submenu-trigger:hover {
     background: var(--amber);
-    color: var(--blue-deep);
+    color: var(--ink);
 }
 
 .menu-close {
@@ -366,7 +383,7 @@ p {
 h1,
 h2,
 h3 {
-    font-family: var(--font-oswald), Georgia, serif;
+    font-family: var(--font-oswald), sans-serif;
     font-weight: 400;
 }
 
@@ -402,7 +419,7 @@ h1 em {
 }
 
 .hero-intro {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 20px;
     line-height: 1.55;
     max-width: 460px;
@@ -475,7 +492,7 @@ h1 em {
 }
 
 .team-intro-heading > p:last-child {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 19px;
     line-height: 1.55;
     margin: auto;
@@ -500,7 +517,7 @@ h1 em {
 
 .team-member p {
     color: white;
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 18px;
     margin-top: 6px;
 }
@@ -656,7 +673,7 @@ h1 em {
 }
 
 .iqac-intro>div>p:last-child {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 22px;
 }
 
@@ -670,15 +687,16 @@ h1 em {
 .metrics strong,
 .metrics span {
     display: block;
-    font-family: Georgia, serif;
 }
 
 .metrics strong {
+    font-family: var(--font-instrument), sans-serif;
     font-size: 37px;
     font-weight: 400;
 }
 
 .metrics span {
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 16px;
     line-height: 1.2;
     margin-top: 8px;
@@ -737,7 +755,7 @@ h1 em {
 }
 
 .principle-panels p {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 14px;
     font-style: italic;
     line-height: 1.35;
@@ -768,7 +786,7 @@ h1 em {
 }
 
 .director-copy p:last-child {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 18px;
     line-height: 1.45;
     max-width: 550px;
@@ -900,7 +918,7 @@ h1 em {
 .statement-copy p,
 .publication p,
 .section-heading p {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 19px;
     line-height: 1.55;
     margin: 50px 0 34px;
@@ -989,7 +1007,7 @@ h1 em {
 }
 
 .leadership-copy p {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 20px;
     line-height: 1.5;
     margin-top: 32px;
@@ -1012,7 +1030,7 @@ h1 em {
 }
 
 .leader-profile p {
-    font-family: Georgia, serif;
+    font-family: var(--font-instrument), sans-serif;
     font-size: 18px;
     font-style: italic;
     font-weight: 700;
@@ -1026,7 +1044,7 @@ h1 em {
 
 .leader-profile span {
     display: block;
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 21px;
     margin-top: 6px;
 }
@@ -1243,12 +1261,12 @@ h1 em {
 .outcome-initiatives { padding-bottom: 125px; padding-top: 125px; }
 .outcome-section-heading h2 { font-size: clamp(2.6rem, 4.5vw, 4.7rem); text-transform: uppercase; }
 .outcome-section-heading h2 em { color: var(--olive); font-style: normal; }
-.outcome-section-heading p { font-family: Georgia, serif; font-size: 18px; line-height: 1.5; margin-top: 18px; max-width: 570px; }
+.outcome-section-heading p { font-family: var(--font-dm-sans), sans-serif; font-size: 18px; line-height: 1.5; margin-top: 18px; max-width: 570px; }
 .outcome-initiative-grid { align-items: center; display: grid; gap: 55px 85px; grid-template-columns: 1fr 1fr auto; margin: 65px auto 0; max-width: 1120px; }
 .outcome-initiative { align-items: center; display: flex; gap: 14px; min-width: 0; }
 .outcome-initiative img { aspect-ratio: .72; object-fit: cover; width: 130px; }
 .outcome-initiative h3 { color: var(--blue); font-size: 28px; line-height: 1.05; }
-.outcome-initiative p { font-family: Georgia, serif; font-size: 14px; line-height: 1.35; margin-top: 8px; }
+.outcome-initiative p { font-family: var(--font-dm-sans), sans-serif; font-size: 14px; line-height: 1.35; margin-top: 8px; }
 .outcome-view-all { background: var(--olive); border-radius: 9px; color: white; display: inline-flex; font-family: var(--font-instrument), sans-serif; font-weight: 700; justify-content: center; min-width: 148px; padding: 19px 24px; }
 .outcome-quote { background: linear-gradient(103deg, #272727, var(--blue)); color: white; padding: 36px 22px; text-align: center; }
 .outcome-quote p { font-family: var(--font-oswald), sans-serif; font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.35; }
@@ -1269,8 +1287,8 @@ h1 em {
 .outcome-news-grid article { border-radius: 9px; overflow: hidden; }
 .outcome-news-grid img { display: block; height: 275px; object-fit: cover; width: 100%; }
 .outcome-news-grid article > div { background: #070000; color: white; min-height: 180px; padding: 24px; position: relative; }
-.outcome-news-grid span, .outcome-news-grid time { font-family: Georgia, serif; font-size: 14px; margin-right: 28px; }
-.outcome-news-grid h3 { font-family: Georgia, serif; font-size: 17px; line-height: 1.35; margin-top: 28px; max-width: 280px; }
+.outcome-news-grid span, .outcome-news-grid time { font-family: var(--font-dm-sans), sans-serif; font-size: 14px; margin-right: 28px; }
+.outcome-news-grid h3 { font-family: var(--font-oswald), sans-serif; font-size: 17px; line-height: 1.35; margin-top: 28px; max-width: 280px; }
 .outcome-news-grid a { align-items: center; background: var(--blue); border-radius: 50%; bottom: 20px; display: flex; font-size: 27px; height: 50px; justify-content: center; position: absolute; right: 20px; width: 50px; }
 
 .news h2 em {
@@ -1303,13 +1321,13 @@ h1 em {
 
 .news-grid article span,
 .news-grid time {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 14px;
     margin-right: 30px;
 }
 
 .news-grid h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-oswald), sans-serif;
     font-size: 19px;
     line-height: 1.3;
     margin-top: 32px;
@@ -1345,7 +1363,7 @@ footer {
 }
 
 .footer-main p {
-    font-family: Georgia, serif;
+    font-family: var(--font-dm-sans), sans-serif;
     font-size: 18px;
     line-height: 1.45;
     max-width: 350px;
@@ -1366,7 +1384,7 @@ footer {
 
 @media (max-width: 800px) {
     .site-header {
-        height: 92px;
+        height: 84px;
         padding: 0 22px;
     }
 
