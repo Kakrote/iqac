@@ -44,7 +44,17 @@
   "hero": {
     "eyebrow": "Internal Quality Assurance Cell",
     "title": ["Our", "commitment to", "educational excellence."],
-    "intro": "Welcome to this section! Here, you can explore the key initiatives and programs that define our commitment to quality assurance and enhancement."
+    "intro": "The University has established an Internal Quality Assurance Cell (IQAC) in accordance with UGC and NAAC guidelines to ensure continuous quality enhancement and sustenance. IQAC guides institutional planning, quality assurance, and improvement while promoting self-evaluation, accountability, and best teaching practices. It also encourages regular stakeholder feedback to ensure the curriculum remains relevant and aligned with industry requirements."
+  },
+  "about": {
+    "eyebrow": "About the IQAC",
+    "title": ["Building a culture", "of continuous", "improvement."],
+    "text": "The University has established an Internal Quality Assurance Cell (IQAC) in accordance with UGC and NAAC guidelines to ensure continuous quality enhancement and sustenance. IQAC guides institutional planning, quality assurance, and improvement while promoting self-evaluation, accountability, and best teaching practices. It also encourages regular stakeholder feedback to ensure the curriculum remains relevant and aligned with industry requirements.",
+    "priorities": [
+      { "title": "Academic quality", "text": "Encourage effective teaching, learning and research practices." },
+      { "title": "Institutional processes", "text": "Support consistent review of academic and administrative work." },
+      { "title": "Continuous improvement", "text": "Turn evaluation and stakeholder feedback into practical action." }
+    ]
   },
   "iqac": {
     "eyebrow": "Internal Quality Assurance Cell",

@@ -24,10 +24,30 @@ export default function Home() {
                 <Reveal className="hero-copy">
                     <p className="eyebrow">{site.hero.eyebrow}</p>
                     <h1>{site.hero.title[0]}<br />{site.hero.title[1]}<br /><em>{site.hero.title[2]}</em></h1>
-                    {/* <p className="hero-intro">{site.hero.intro}</p> */}
+                    <p className="hero-intro">{site.hero.intro}</p>
                 </Reveal>
                 <Reveal className="hero-media"><img className="hero-image" src={images.hero.src} alt={images.hero.alt} /></Reveal>
             </section>
+
+            {/* About IQAC section */}
+            {/* comment out for the design poupose in case needed we can comment out this section */}
+
+            {/* <section id="about" className="about-band">
+                <div className="about section-shell">
+                    <Reveal className="about-copy">
+                        <p className="eyebrow">{site.about.eyebrow}</p>
+                        <h2>{site.about.title[0]}<br />{site.about.title[1]}<br /><em>{site.about.title[2]}</em></h2>
+                        <p className="about-description">{site.about.text}</p>
+                    </Reveal>
+                    <Reveal className="about-priorities">
+                        <p className="eyebrow">Our focus</p>
+                        {site.about.priorities.map((priority, index) => <article key={priority.title}>
+                            <span className="about-number">0{index + 1}</span>
+                            <div><h3>{priority.title}</h3><p>{priority.text}</p></div>
+                        </article>)}
+                    </Reveal>
+                </div>
+            </section> */}
 
 
             {/* mission and vision section */}
