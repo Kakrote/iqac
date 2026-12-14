@@ -84,6 +84,13 @@ p {
     text-transform: uppercase;
 }
 
+.brand-logo {
+    display: block;
+    height: 104px;
+    object-fit: contain;
+    width: auto;
+}
+
 .brand small {
     display: block;
     font-size: 11px;
@@ -1386,6 +1393,10 @@ footer {
     .site-header {
         height: 84px;
         padding: 0 22px;
+    }
+
+    .brand-logo {
+        height: 78px;
     }
 
     .back-to-top {

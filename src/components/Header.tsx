@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import site from "@/data/site.json";
 
@@ -63,8 +64,7 @@ export default function Header() {
       <div className="top-strip" />
       <header className={`site-header${isMenuOpen ? " menu-open" : ""}`}>
         <a className="brand" href="/" aria-label={`${site.brand.name} home`}>
-          <span className="brand-symbol">UU</span>
-          <span>{site.brand.name}<small>{site.brand.subtitle}</small></span>
+          <Image className="brand-logo" src="/logo/iqac.png" alt={site.brand.name} width={512} height={512} priority />
         </a>
         <nav className="nav-links" aria-label="Main navigation">
           {site.navigation.primary.map((item) => <a key={item.href} href={item.href} onClick={() => setIsMenuOpen(false)}>{item.label}</a>)}
