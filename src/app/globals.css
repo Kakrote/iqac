@@ -86,7 +86,7 @@ p {
 
 .brand-logo {
     display: block;
-    height: 104px;
+    height: 84px;
     object-fit: contain;
     width: auto;
 }
@@ -782,7 +782,7 @@ h1 em {
 
 .principle-panels article {
     background: rgb(0 0 0 / 22%);
-    min-height: 232px;
+    min-height: 237px;
     position: relative;
 }
 
@@ -794,7 +794,7 @@ h1 em {
 .principle-panels .panel-image {
     display: block;
     height: 100%;
-    min-height: 232px;
+    min-height: 237px;
     object-fit: cover;
     width: 100%;
 }

@@ -67,10 +67,10 @@
       { "value": "50+", "label": "Policies and Procedures" }
     ],
     "panels": [
-      { "title": "Vision", "text": "To ensure quality culture as the prime concern for the Higher Education Institutions through institutionalizing and internalizing all the initiatives taken with internal and external support." },
+      { "title": "Vision", "text": "To foster a quality culture in Higher Education Institutions by institutionalizing and internalizing initiatives with internal and external support." },
       { "title": "Objectives", "text": "To develop a system for conscious, consistent and catalytic action to improve the academic and administrative performance of the institution." }
     ],
-    "director": { "name": "Er. Rajesh Deorari", "role": "Director-IQAC", "text": "The Internal Quality Assurance Cell supports a culture of continuous improvement through thoughtful academic and administrative quality practices." }
+    "director": { "name": "Er. Rajesh Deorari", "role": "Director-IQAC", "text": "Being a part of higher education system in a developing nation, we owe a greater responsibility that commits to bringing educational advantages to society and nations at large in pursuit of the excellence demanded in higher education." }
   },
   "accreditation": {
     "title": ["Approvals,", "Accreditation,", "Memberships & Rankings"],
