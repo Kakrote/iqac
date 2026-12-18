@@ -6,7 +6,7 @@ export type NewsEventsData = {
   title: string[];
   text: string;
   viewMore?: string;
-  items: { category: string; date: string; title: string; asset?: string }[];
+  items: { category: string; date: string; title: string; asset?: string; linkUrl?: string }[];
 };
 
 function Placeholder({ label, className = "" }: { label: string; className?: string }) {
@@ -21,7 +21,7 @@ export default function NewsEvents({ data = site.news }: { data?: NewsEventsData
         {data.items.map((item, index) => (
           <article key={`${item.title}-${index}`}>
             {item.asset ? <img className="news-image" src={item.asset} alt="" /> : <Placeholder label={images.news.label} />}
-            <div><span>{item.category}</span><time>{item.date}</time><h3>{item.title}</h3><a href="#top" aria-label={`Read ${item.title}`}>↗</a></div>
+            <div><span>{item.category}</span><time>{item.date}</time><h3>{item.title}</h3><a href={item.linkUrl || "#top"} aria-label={`Read ${item.title}`}>↗</a></div>
           </article>
         ))}
       </div>

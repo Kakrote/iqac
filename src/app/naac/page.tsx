@@ -1,8 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import naac from "@/data/naac.json";
+import { getNaacDocsWithFallback } from "@/lib/cms/fallback";
 
-export default function NAACPage() {
+export const dynamic = "force-dynamic";
+
+export default async function NAACPage() {
+  const { data: naac } = await getNaacDocsWithFallback();
+
   return (
     <main>
       <Header />
@@ -11,7 +15,9 @@ export default function NAACPage() {
           <p className="composition-kicker">{naac.hero.eyebrow}</p>
           <h1 id="naac-title">{naac.hero.title}</h1>
           <nav className="composition-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{naac.hero.breadcrumbLabel}</span>
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{naac.hero.breadcrumbLabel}</span>
           </nav>
         </div>
       </section>
@@ -31,11 +37,16 @@ export default function NAACPage() {
                 {document.preview ? (
                   <img src={document.preview} alt="" />
                 ) : (
-                  <span className="naac-pdf-mark"><b>PDF</b><small>NAAC</small></span>
+                  <span className="naac-pdf-mark">
+                    <b>PDF</b>
+                    <small>NAAC</small>
+                  </span>
                 )}
               </span>
               <span className="naac-document-title">{document.title}</span>
-              <span className="naac-open-mark" aria-hidden="true">↗</span>
+              <span className="naac-open-mark" aria-hidden="true">
+                ↗
+              </span>
             </a>
           ))}
         </div>

@@ -7,115 +7,179 @@ import Footer from "@/components/Footer";
 import AccreditationCarousel from "@/components/AccreditationCarousel";
 import NewsEvents from "@/components/NewsEvents";
 import VideoGallery from "@/components/VideoGallery";
+import {
+  getAccreditationsWithFallback,
+  getLeadershipWithFallback,
+  getNewsWithFallback,
+  getSiteOverviewWithFallback,
+  getVideosWithFallback,
+} from "@/lib/cms/fallback";
+
+export const dynamic = "force-dynamic";
 
 function Placeholder({ label, className = "" }: { label: string; className?: string }) {
-    return <div className={`placeholder ${className}`} role="img" aria-label={`${label} placeholder image`}><span>{label}</span></div>;
+  return (
+    <div className={`placeholder ${className}`} role="img" aria-label={`${label} placeholder image`}>
+      <span>{label}</span>
+    </div>
+  );
 }
 
-export default function Home() {
-    return (
-        <main>
-            <Header />
+export default async function Home() {
+  const [accreditationsRes, overviewRes, videosRes, leadershipRes, newsRes] = await Promise.all([
+    getAccreditationsWithFallback(),
+    getSiteOverviewWithFallback(),
+    getVideosWithFallback(),
+    getLeadershipWithFallback(),
+    getNewsWithFallback(),
+  ]);
 
+  const overview = overviewRes.data;
 
-            {/* hero section  */}
+  return (
+    <main>
+      <Header />
 
-            <section id="top" className="hero section-shell">
-                <Reveal className="hero-copy">
-                    <p className="eyebrow">{site.hero.eyebrow}</p>
-                    <h1>{site.hero.title[0]}<br />{site.hero.title[1]}<br /><em>{site.hero.title[2]}</em></h1>
-                    <p className="hero-intro">{site.hero.intro}</p>
-                </Reveal>
-                <Reveal className="hero-media"><img className="hero-image" src={images.hero.src} alt={images.hero.alt} /></Reveal>
-            </section>
+      {/* hero section */}
+      <section id="top" className="hero section-shell">
+        <Reveal className="hero-copy">
+          <p className="eyebrow">{overview.hero.eyebrow}</p>
+          <h1>
+            {overview.hero.title[0] ?? ""}
+            <br />
+            {overview.hero.title[1] ?? ""}
+            <br />
+            <em>{overview.hero.title[2] ?? ""}</em>
+          </h1>
+          <p className="hero-intro">{overview.hero.intro}</p>
+        </Reveal>
+        <Reveal className="hero-media">
+          <img className="hero-image" src={overview.hero.asset} alt={overview.hero.alt} />
+        </Reveal>
+      </section>
 
-            {/* About IQAC section */}
-            {/* comment out for the design poupose in case needed we can comment out this section */}
-
-            {/* <section id="about" className="about-band">
-                <div className="about section-shell">
-                    <Reveal className="about-copy">
-                        <p className="eyebrow">{site.about.eyebrow}</p>
-                        <h2>{site.about.title[0]}<br />{site.about.title[1]}<br /><em>{site.about.title[2]}</em></h2>
-                        <p className="about-description">{site.about.text}</p>
-                    </Reveal>
-                    <Reveal className="about-priorities">
-                        <p className="eyebrow">Our focus</p>
-                        {site.about.priorities.map((priority, index) => <article key={priority.title}>
-                            <span className="about-number">0{index + 1}</span>
-                            <div><h3>{priority.title}</h3><p>{priority.text}</p></div>
-                        </article>)}
-                    </Reveal>
+      {/* mission and vision section */}
+      <section id="teams" className="iqac-section">
+        <div className="iqac-intro">
+          <Reveal>
+            <p className="eyebrow light">{site.iqac.eyebrow}</p>
+            <h2>{site.iqac.title}</h2>
+            <p>{site.iqac.subtitle}</p>
+          </Reveal>
+          <div className="metrics">
+            {overview.metrics.map((metric) => (
+              <div key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="principle-panels">
+            {overview.panels.map((panel) => (
+              <article key={panel.title}>
+                <div className="panel-image-wrap">
+                  <img className="panel-image" src={panel.asset} alt={panel.alt} />
                 </div>
-            </section> */}
-
-
-            {/* mission and vision section */}
-
-            <section id="teams" className="iqac-section">
-                <div className="iqac-intro">
-                    <Reveal><p className="eyebrow light">{site.iqac.eyebrow}</p><h2>{site.iqac.title}</h2><p>{site.iqac.subtitle}</p></Reveal>
-                    <div className="metrics">
-                        {site.iqac.metrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-                    </div>
-                    <div className="principle-panels">
-                        {site.iqac.panels.map((panel) => {
-                            const image = panel.title === "Vision" ? images.vision : images.objectives;
-                            return <article key={panel.title}>
-                                <div className="panel-image-wrap">
-                                    <img className="panel-image" src={image.src} alt={image.alt} />
-                                </div>
-                                <div className="panel-copy">
-                                    <h3>{panel.title}
-                                    </h3>
-                                    <p>{panel.text}
-
-                                    </p>
-                                </div>
-                            </article>;
-                        })}
-                    </div>
+                <div className="panel-copy">
+                  <h3>{panel.title}</h3>
+                  <p>{panel.text}</p>
                 </div>
-                <div className="director-card"><Placeholder label={images.director.label} /><div className="director-copy"><p className="eyebrow light">{site.iqac.director.role}</p><h2>{site.iqac.director.name}</h2><p>{site.iqac.director.text}</p></div></div>
-            </section>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className="director-card">
+          {overview.director.asset ? (
+            <img className="placeholder object-cover" src={overview.director.asset} alt={overview.director.name} />
+          ) : (
+            <Placeholder label={images.director.label} />
+          )}
+          <div className="director-copy">
+            <p className="eyebrow light">{overview.director.role}</p>
+            <h2>{overview.director.name}</h2>
+            <p>{overview.director.text}</p>
+          </div>
+        </div>
+      </section>
 
+      {/* Approvals, Accreditation, Memberships & Rankings section */}
+      <section id="outcomes" className="accreditation section-shell">
+        <Reveal>
+          <h2>
+            {site.accreditation.title[0]}
+            <br />
+            {site.accreditation.title[1]}
+            <br />
+            <em>{site.accreditation.title[2]}</em>
+          </h2>
+        </Reveal>
+        <AccreditationCarousel initialBadges={accreditationsRes.data} />
+      </section>
 
-            {/* Approvals, Accreditation, Memberships & Rankings section*/}
+      {/* University Quality Statement section */}
+      <section id="quality-statement" className="statement section-shell">
+        <Reveal className="statement-copy">
+          <h2>
+            {overview.statement.title[0] ?? ""}
+            <br />
+            {overview.statement.title[1] ?? ""}
+          </h2>
+          <p>{overview.statement.text}</p>
+          <a className="blue-button" href="#publications">
+            {overview.statement.action}
+            <span>↗</span>
+          </a>
+        </Reveal>
+        <Reveal>
+          {overview.statement.asset ? (
+            <img
+              className="placeholder wide-placeholder object-cover"
+              src={overview.statement.asset}
+              alt={images.statement.alt}
+            />
+          ) : (
+            <Placeholder label={images.statement.label} className="wide-placeholder" />
+          )}
+        </Reveal>
+      </section>
 
-            <section id="outcomes" className="accreditation section-shell">
-                <Reveal><h2>{site.accreditation.title[0]}<br />{site.accreditation.title[1]}<br /><em>{site.accreditation.title[2]}</em></h2></Reveal>
-                <AccreditationCarousel />
-            </section>
+      <VideoGallery data={videosRes.data} />
 
-            {/* University Quality Statement section*/}
+      {/* Leadership section */}
+      <section id="leadership" className="leadership section-shell">
+        <Reveal className="leadership-copy">
+          <h2>{leadershipRes.data.title}</h2>
+          <p>{leadershipRes.data.text}</p>
+        </Reveal>
+        <LeadershipCarousel messages={leadershipRes.data.messages} />
+      </section>
 
-            <section id="quality-statement" className="statement section-shell">
-                <Reveal className="statement-copy"><h2>{site.statement.title[0]}<br />{site.statement.title[1]}</h2><p>{site.statement.text}</p><a className="blue-button" href="#publications">{site.statement.action}<span>↗</span></a></Reveal>
-                <Reveal><Placeholder label={images.statement.label} className="wide-placeholder" /></Reveal>
-            </section>
+      {/* Publications section */}
+      <section id="publications" className="publication section-shell">
+        <Reveal>
+          <h2>
+            {overview.publications.title[0] ?? ""}
+            <br />
+            <em>{overview.publications.title[1] ?? ""}</em>
+          </h2>
+          <p>{overview.publications.text}</p>
+        </Reveal>
+        <Reveal>
+          {overview.publications.asset ? (
+            <img
+              className="placeholder publication-placeholder object-cover"
+              src={overview.publications.asset}
+              alt={images.publication.alt}
+            />
+          ) : (
+            <Placeholder label={images.publication.label} className="publication-placeholder" />
+          )}
+        </Reveal>
+      </section>
 
+      <NewsEvents data={newsRes.data} />
 
-            <VideoGallery />
-
-            {/* Leadership section */}
-
-            <section id="leadership" className="leadership section-shell">
-                <Reveal className="leadership-copy"><h2>{site.leadership.title}</h2><p>{site.leadership.text}</p></Reveal>
-                <LeadershipCarousel />
-            </section>
-
-
-            {/* Publications section */}
-
-            <section id="publications" className="publication section-shell">
-                <Reveal><h2>{site.publications.title[0]}<br /><em>{site.publications.title[1]}</em></h2><p>{site.publications.text}</p></Reveal>
-                <Reveal><Placeholder label={images.publication.label} className="publication-placeholder" /></Reveal>
-            </section>
-
-
-            <NewsEvents />
-
-            <Footer />
-        </main>
-    );
+      <Footer />
+    </main>
+  );
 }
