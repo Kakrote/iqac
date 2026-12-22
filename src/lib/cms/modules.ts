@@ -86,30 +86,6 @@ export const CMS_MODULES: CmsModuleDefinition[] = [
     ],
   },
   {
-    slug: "site-overview",
-    name: "Hero, Metrics & Director",
-    shortName: "Home Sections",
-    group: "Homepage",
-    description: "Edit homepage hero copy, IQAC KPI metrics, Vision/Objectives panels, Director message, Quality Statement, and Publications intro.",
-    routePath: "/",
-    jsonSource: "src/data/site.json",
-    itemLabel: "Section Block",
-    entryTypes: [
-      { value: "hero", label: "Hero Banner" },
-      { value: "metric", label: "IQAC Metric" },
-      { value: "panel", label: "Vision / Objectives Panel" },
-      { value: "director", label: "Director Profile" },
-      { value: "statement", label: "Quality Statement" },
-      { value: "publications", label: "Publications Intro" },
-    ],
-    fields: [
-      { key: "title", label: "Heading / Value", type: "text", required: true },
-      { key: "subtitle", label: "Subtitle / Eyebrow", type: "text" },
-      { key: "text", label: "Body Text", type: "textarea" },
-      { key: "asset", label: "Section Image", type: "image" },
-    ],
-  },
-  {
     slug: "naac",
     name: "NAAC Documents",
     shortName: "NAAC",
@@ -302,72 +278,6 @@ export function getSeedEntriesForModule(slug: string): SeedEntryPayload[] {
         data: { ...item, asset: "" },
         sortOrder: idx,
       }));
-    case "site-overview": {
-      const entries: SeedEntryPayload[] = [];
-      let order = 0;
-      entries.push({
-        entryType: "hero",
-        title: siteData.hero.title.join(" "),
-        data: {
-          title: siteData.hero.title.join("\n"),
-          subtitle: siteData.hero.eyebrow,
-          text: siteData.hero.intro,
-          asset: imagesData.hero.src,
-        },
-        sortOrder: order++,
-      });
-      for (const metric of siteData.iqac.metrics) {
-        entries.push({
-          entryType: "metric",
-          title: metric.label,
-          data: { title: metric.value, subtitle: metric.label, text: "" },
-          sortOrder: order++,
-        });
-      }
-      for (const panel of siteData.iqac.panels) {
-        const asset = panel.title === "Vision" ? imagesData.vision.src : imagesData.objectives.src;
-        entries.push({
-          entryType: "panel",
-          title: panel.title,
-          data: { title: panel.title, subtitle: "", text: panel.text, asset },
-          sortOrder: order++,
-        });
-      }
-      entries.push({
-        entryType: "director",
-        title: siteData.iqac.director.name,
-        data: {
-          title: siteData.iqac.director.name,
-          subtitle: siteData.iqac.director.role,
-          text: siteData.iqac.director.text,
-          asset: "",
-        },
-        sortOrder: order++,
-      });
-      entries.push({
-        entryType: "statement",
-        title: siteData.statement.title.join(" "),
-        data: {
-          title: siteData.statement.title.join("\n"),
-          subtitle: siteData.statement.action,
-          text: siteData.statement.text,
-          asset: "",
-        },
-        sortOrder: order++,
-      });
-      entries.push({
-        entryType: "publications",
-        title: siteData.publications.title.join(" "),
-        data: {
-          title: siteData.publications.title.join("\n"),
-          subtitle: "",
-          text: siteData.publications.text,
-          asset: "",
-        },
-        sortOrder: order++,
-      });
-      return entries;
-    }
     case "naac":
       return naacData.documents.map((doc, idx) => ({
         entryType: "item",

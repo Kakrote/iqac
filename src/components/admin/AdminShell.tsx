@@ -36,7 +36,6 @@ const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   news: Newspaper,
   videos: Film,
   leadership: MessageSquareQuote,
-  "site-overview": LayoutDashboard,
   naac: FileText,
   nirf: FileText,
   aishe: FileText,
@@ -90,7 +89,7 @@ export default function AdminShell({
   const groups: Array<{ label: string; slugs: string[] }> = [
     {
       label: "Homepage Sections",
-      slugs: ["accreditations", "news", "videos", "leadership", "site-overview", "outcomes"],
+      slugs: ["accreditations", "news", "videos", "leadership", "outcomes"],
     },
     {
       label: "Rankings & Reports",
