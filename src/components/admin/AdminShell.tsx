@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -105,9 +106,14 @@ export default function AdminShell({
     <div className="flex h-full flex-col bg-[#0f2342] text-white">
       <div className="border-b border-white/10 px-5 py-5">
         <a href="/admin" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fca700] font-bold text-[#10233d]">
-            IQ
-          </div>
+          <Image
+            src="/logo/iqac.png"
+            alt="IQAC"
+            width={1475}
+            height={494}
+            className="h-10 w-auto max-w-24 object-contain"
+            priority
+          />
           <div>
             <div className="text-sm font-bold tracking-wide uppercase">IQAC CMS</div>
             <div className="text-xs text-sky-200/80">Uttaranchal University</div>
