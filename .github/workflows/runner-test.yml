@@ -1,0 +1,21 @@
+name: IQAC Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Check runner identity
+        run: |
+          echo "Runner is working!"
+          echo "User:"
+          whoami
+          echo "Hostname:"
+          hostname
+          echo "Operating system:"
+          uname -a
+          echo "Working directory:"
+          pwd
