@@ -1,5 +1,5 @@
 
-name: Build and Publish IQAC Image
+name: Build and Deploy IQAC
 
 on:
   push:
@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
   packages: write
+
+concurrency:
+  group: iqac-production
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -36,3 +40,12 @@ jobs:
           tags: |
             ghcr.io/kakrote/iqac:latest
             ghcr.io/kakrote/iqac:${{ github.sha }}
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Deploy IQAC on VPS
+        run: sudo /usr/local/sbin/deploy-iqac
+
